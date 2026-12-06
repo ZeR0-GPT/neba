@@ -172,7 +172,7 @@ dialog{background:var(--card);color:var(--text);border:1px solid var(--line);bor
 <dialog id="dlg" aria-label="დოსიე"><button class="ghost" id="close">დახურვა</button><iframe id="frame" sandbox></iframe></dialog>
 
 <script>
-const $=id=>document.getElementById(id); let pin="", ready=false;
+const $=id=>document.getElementById(id); let pin="", ready=false, openAccess=false;
 const el=(tag,text,cls)=>{const e=document.createElement(tag); if(text!=null)e.textContent=text; if(cls)e.className=cls; return e};   // never innerHTML: shop text is untrusted
 const btn=(text,fn,cls)=>{const b=el("button",text,cls); b.type="button"; b.onclick=async()=>{b.disabled=true; try{await fn()}catch(e){say(e.message,"err")} b.disabled=false}; return b};
 const gel=t=>(t/100).toFixed(2)+" ₾";
@@ -241,14 +241,16 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&view&&popOpen&&!document.que
 layout();
 
 // ---- PIN dialogs
-$("logindlg").addEventListener("cancel",e=>e.preventDefault()); $("logindlg").showModal();
+$("logindlg").addEventListener("cancel",e=>e.preventDefault());
+// ask the server first: with OPEN_ACCESS=1 the PIN box is never shown at all
+fetch("/user/state",{headers:{"x-user-pin":""}}).then(r=>{if(!r.ok)throw 0; openAccess=true; refresh().then(()=>{if(!lastState.limits.mandate)open_("mandate")}).catch(()=>{})}).catch(()=>{if(!openAccess)$("logindlg").showModal()});
 $("loginform").onsubmit=async e=>{e.preventDefault(); pin=$("pin").value.trim(); try{await refresh(); $("loginmsg").textContent=""; $("logindlg").close(); if(!lastState.limits.mandate)open_("mandate")}catch(x){pin=""; $("loginmsg").textContent=x.message}};
 function askPin(text,sms=null){return new Promise(done=>{$("pintext").textContent=text; $("pin2").value=""; let value=null;
   $("smsbox").hidden=!sms; $("pinlabel").textContent=sms?"შეიყვანეთ SMS კოდი":"შეიყვანეთ PIN"; $("pin2").type=sms?"text":"password"; $("pin2").inputMode=sms?"numeric":"";
   if(sms)$("smsbox").replaceChildren(el("div",`📱 სიმულირებული SMS → ${sms.to}`,"smshead"),el("div",sms.text),el("div",`სატესტო: ნამდვილი SMS არ იგზავნება · მოქმედებს ${sms.expires_in} წმ`,"muted"));
   $("pinform").onsubmit=e=>{e.preventDefault(); value=$("pin2").value; $("pindlg").close()}; $("pincancel").onclick=()=>$("pindlg").close();
   $("pindlg").onclose=()=>done(value); $("pindlg").showModal(); $("pin2").focus()})}
-async function confirmPin(text){const v=await askPin(text); if(v===null)return false; if(v!==pin)throw new Error("PIN არასწორია"); return true}
+async function confirmPin(text){if(openAccess)return confirm(text); const v=await askPin(text); if(v===null)return false; if(v!==pin)throw new Error("PIN არასწორია"); return true}
 // second step for approvals: a one-time code by (simulated) SMS, bound to this payment and amount
 async function smsCode(p){const sms=await api("/user/sms_code",{id:p.id}); return await askPin(`SMS დადასტურება · ${gel(p.amount)}`,sms)}
 
@@ -257,7 +259,7 @@ const STATUS={awaiting_approval:"⏸ ელოდება თქვენს �
 function checks(box,vals){for(const [k,v] of Object.entries(vals)){const l=el("label"),i=el("input"); i.type="checkbox"; i.value=k; i.checked=k!=="giftcard"; l.append(i,v); box.append(l)}}
 const picked=id=>[...$(id).querySelectorAll("input:checked")].map(i=>i.value);
 let sig={},railsAvail=[],tbcAt=0,lastState=null,seen=null;
-async function refresh(){ if(!pin)return; const s=await api("/user/state"); lastState=s;
+async function refresh(){ if(!pin&&!openAccess)return; const s=await api("/user/state"); lastState=s;
   if(!ready){checks($("cats"),s.categories); checks($("shops"),s.stores); ready=true}
   renderControl(s); await refreshTbc().catch(()=>{}); $("instrument").value=s.instrument; renderPayments(s); renderDisputes(s); renderX402(s); announce(s); await renderTracking(s).catch(()=>{});
   $("auditok").textContent=s.audit_ok?"ჯაჭვი მთელია ✅":"⚠️ Audit log შეცვლილია"; $("auditok").className=s.audit_ok?"pass":"block";

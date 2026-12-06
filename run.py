@@ -131,7 +131,8 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))          # so the services are stopped too
     from mandati import llm
     agent = f"LLM ({os.environ.get('LLM_PROVIDER') or 'anthropic'})" if llm.mode() == "llm" else "DEMO mode: scripted shopper, not AI"
-    print(f"\n  Neba:     {c.url('wallet')}\n  PIN:      {s['pin']}\n  Agent:    {agent}\n  Ctrl+C to stop\n")
+    pin_line = "none (OPEN_ACCESS=1)" if os.environ.get("OPEN_ACCESS") == "1" else s["pin"]
+    print(f"\n  Neba:     {c.url('wallet')}\n  PIN:      {pin_line}\n  Agent:    {agent}\n  Ctrl+C to stop\n")
     if "--no-browser" not in sys.argv:
         webbrowser.open(c.url("wallet"))
     try:

@@ -794,8 +794,13 @@ def build_app(wallet: Wallet | None = None):
     w = wallet or Wallet()
     pin, agent_token, admin = (os.environ.get(k, "") for k in ("USER_PIN", "AGENT_TOKEN", "ADMIN_TOKEN"))
     fails = {"n": 0, "until": 0.0}
+    open_access = os.environ.get("OPEN_ACCESS") == "1"     # public demo link: no PIN (test funds only)
+    if open_access:
+        w.s.log("wallet", "open_access_on")
 
     def pin_problem(r) -> JSONResponse | None:
+        if open_access:
+            return None
         if fails["until"] > c.now():
             return JSONResponse({"error": "ძალიან ბევრი მცდელობა, დაელოდეთ"}, status_code=429)
         if not _same(r.headers.get("x-user-pin", ""), pin):
