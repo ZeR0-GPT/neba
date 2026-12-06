@@ -1,0 +1,385 @@
+<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neba — ნება?</title><link rel="icon" href="data:,">
+<style>
+:root{--bg:#fff;--side:#f7f7fb;--card:#fff;--soft:#eef0fc;--line:#e5e6ef;--text:#171a2e;--muted:#6b6f86;--accent:#4149c9;--on:#fff;--ok:#12754a;--okbg:#e6f5ec;--warn:#9a5b00;--warnbg:#fff4df;--bad:#b4233a;--badbg:#fcebee;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f111a;--side:#151824;--card:#1a1e2c;--soft:#242942;--line:#2c3146;--text:#edeef7;--muted:#9a9fb8;--accent:#8b93ff;--on:#0f111a;--ok:#5fd39a;--okbg:#153326;--warn:#f2bc5c;--warnbg:#35290f;--bad:#ff8093;--badbg:#3a1a22;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;display:flex;overflow:hidden;font:14px/1.5 "Noto Sans Georgian",system-ui,Sylfaen,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid transparent;border-radius:10px;padding:8px 14px;cursor:pointer;background:var(--accent);color:var(--on);font-weight:500;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{filter:brightness(1.05)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.ghost{background:var(--card);color:var(--text);border-color:var(--line)}button.soft{background:var(--soft);color:var(--accent)}button.ok{background:var(--ok);color:var(--on)}button.danger{background:var(--badbg);color:var(--bad)}
+button.icon{padding:9px;background:var(--card);color:var(--text);border-color:var(--line)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+input,select,textarea{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+label{display:block;font-size:12px;color:var(--muted);margin-top:10px}h1{font-size:17px;margin:0}h2{font-size:18px;margin:0}h3{font-size:11px;color:var(--muted);margin:6px 0 0}
+.muted{color:var(--muted);font-size:12px}.pass{color:var(--ok)}.ask{color:var(--warn)}.block{color:var(--bad)}
+.pill{border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600;background:var(--warnbg);color:var(--warn);white-space:nowrap}.pill.good{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.box{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.box>*{max-width:100%}
+/* left menu */
+#side{width:250px;flex:none;background:var(--side);display:flex;flex-direction:column;gap:6px;padding:16px;overflow-y:auto}
+#side .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.logo{font-size:21px;font-weight:600}.logo b{color:var(--accent);margin-right:6px}
+#side #reset{margin-bottom:10px;padding:11px}
+.nav{background:none;color:var(--text);justify-content:flex-start;padding:10px 12px;text-align:left}.nav span{flex:1}.nav.active{background:var(--soft);color:var(--accent);font-weight:600}.nav em{font-style:normal}
+#side .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column}
+body.rail #side{width:68px;padding:16px 12px}body.rail #side .logo,body.rail #side span,body.rail #side em{display:none}body.rail #side .top{justify-content:center}body.rail .nav,body.rail #side #reset{justify-content:center;padding:11px 0}
+/* middle */
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{display:flex;gap:12px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line)}header .title{flex:1;min-width:0}header .title div{font-size:12px;color:var(--muted)}
+#scroll{flex:1;overflow-y:auto;padding:20px 24px}.col{max-width:700px;margin:0 auto;width:100%}
+#empty{text-align:center;padding-top:18vh}#empty h2{font-size:30px;margin:14px 0 6px}#empty p{color:var(--muted);margin:0}
+.msg{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}.msg.me{background:var(--soft);border-radius:14px;padding:10px 16px;width:fit-content;max-width:80%;margin-left:auto}
+.msg.bot::before{content:"Neba";display:block;color:var(--accent);font-weight:600;font-size:16px;margin-bottom:4px}.msg.err{background:var(--badbg);color:var(--bad);border-radius:12px;padding:10px 14px}.msg.note{color:var(--muted);font-size:12px}
+#composer{padding:8px 24px 12px}#chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.bar{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px 8px 8px 6px}.bar textarea{border:0;background:none;resize:none;outline-offset:-2px}.bar button{padding:10px}
+.foot-note{text-align:center;color:var(--muted);font-size:11px;margin-top:8px}
+/* payment card */
+.pay{border:1px solid var(--line);background:var(--card);border-radius:16px;margin:12px 0;overflow:hidden}
+.pay .head{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--soft);padding:12px 18px}.pay .head b{display:block}.pay .price{font-size:20px;font-weight:600;white-space:nowrap}
+.pay .body{padding:10px 18px;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}.pay .acts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line);align-items:center}.pay .acts label{width:100%;margin:0}.pay .acts select{width:auto;flex:1}
+details summary{cursor:pointer;color:var(--muted);font-size:12px}a{color:var(--accent)}
+/* right panel and drawers */
+#panel{flex:none;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+#panel{width:300px;background:var(--side);padding:16px}#panel>.top{display:flex;justify-content:space-between;align-items:center;gap:10px}#panel>*{flex-shrink:0}
+/* full pages (menu items) */
+#page{flex:1;overflow-y:auto;padding:28px 32px 110px}#page .inner{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:12px}#page section{display:flex;flex-direction:column;gap:10px}
+.phead{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}.phead h2{font-size:26px}.phead p{margin:4px 0 0;font-size:13px}
+#page section[data-panel=mandate]{max-width:640px}#page section[data-panel=mandate] .two{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+#page #payments,#page #disputes,#page #tracking,#page #x402history{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px;align-items:start}#page .pay,#page .box{margin:0}
+#page #audit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+/* floating chat */
+#fab{position:fixed;right:28px;bottom:28px;z-index:20;width:64px;height:64px;border-radius:50%;padding:0;box-shadow:0 10px 28px #4149c955,0 2px 6px #0003}#fab svg{width:28px;height:28px}
+#fab i{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:var(--bad);border:2px solid var(--bg)}
+#chatpop{position:fixed;right:28px;bottom:28px;z-index:21;width:min(420px,calc(100vw - 32px));height:min(640px,calc(100dvh - 56px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0005;overflow:hidden}
+.pophead{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line);background:var(--side)}.pophead b{color:var(--accent);font-size:16px}.pophead .grow{flex:1}.pophead button.icon{padding:7px}
+#popbody{flex:1;min-height:0;display:flex;flex-direction:column}#popbody #scroll{padding:12px 14px}#popbody #composer{padding:6px 12px 10px}#popbody #chips,#popbody .foot-note{display:none}
+#popbody #empty{padding-top:10vh}#popbody #empty h2{font-size:22px}#popbody .msg.me{max-width:88%}#popbody .cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.track{height:6px;width:100%;border-radius:3px;background:var(--soft);overflow:hidden}.track i{display:block;height:100%;background:var(--accent);width:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.checks label{margin:0;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:4px 11px;cursor:pointer}.checks label:has(input:checked){background:var(--soft);border-color:var(--soft);color:var(--accent)}.checks input{width:auto;margin:0;accent-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.group{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#sign{width:100%;margin-top:8px}
+.steps{list-style:none;margin:6px 0 0;padding:0}.steps li{position:relative;padding:0 0 10px 22px;color:var(--muted)}.steps li::before{content:"";position:absolute;left:2px;top:5px;width:9px;height:9px;border-radius:50%;border:2px solid var(--line)}.steps li:not(:last-child)::after{content:"";position:absolute;left:7px;top:18px;bottom:1px;width:2px;background:var(--line)}.steps li.done{color:var(--text)}.steps li.done::before{background:var(--accent);border-color:var(--accent)}.steps li.bad{color:var(--bad)}.steps li.bad::before{background:var(--bad);border-color:var(--bad)}#tracking .box{margin-top:10px}
+#audit{overflow-wrap:anywhere;font:11px/1.6 ui-monospace,monospace}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(360px,94vw)}dialog::backdrop{background:#0008}dialog .group{justify-content:flex-end;margin-top:14px}
+#dlg{width:min(860px,95vw);padding:12px}iframe{width:100%;height:76vh;border:0;background:#fff;color-scheme:light;border-radius:8px;margin-top:10px}
+@media(max-width:1100px){#panel{position:fixed;inset:0 0 0 auto;z-index:5;box-shadow:0 0 40px #0004}}
+@media(max-width:700px){#page{padding:18px 14px 100px}#page #payments,#page #disputes,#page #tracking,#page #x402history{grid-template-columns:1fr}#fab,#chatpop{right:12px;bottom:12px}#side,body.rail #side{width:56px;padding:12px 6px}#side .logo,#side span,#side em{display:none}#side .top{justify-content:center}.nav,#side #reset{justify-content:center;padding:11px 0}
+ header{padding:10px 12px;flex-wrap:wrap}header .sandbox{order:5}#kill span{display:none}#scroll,#composer{padding-left:12px;padding-right:12px}.msg.me{max-width:92%}}
+/* product cards in the chat */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin:8px 0 16px}
+.pcard{border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .12s,box-shadow .12s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px #0002}.pcard.rec{border-color:var(--accent)}.pcard.picked{outline:2px solid var(--ok);outline-offset:-1px}
+.pic{background:var(--soft);display:flex;align-items:center;justify-content:center;height:112px;flex:none}.pic svg{width:112px;height:80px}
+.pcard .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}.pcard .name,.basket .name{font-weight:600;font-size:13px;line-height:1.3}
+.pcard .shop,.pcard .meta,.basket .meta{color:var(--muted);font-size:12px}.pcard .price{font-size:17px;font-weight:700;margin-top:2px}.pcard button{margin-top:8px;width:100%}
+.badge{position:absolute;top:8px;left:8px;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--accent);color:var(--on)}.badge.warn{background:var(--badbg);color:var(--bad)}.badge.ok{background:var(--okbg);color:var(--ok)}.badge.wait{background:var(--warnbg);color:var(--warn)}
+.basket{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;margin:8px 0 16px;max-width:460px}
+.basket .pic{width:112px;height:84px;border-radius:10px}.basket .info{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.basket button{margin-top:6px}
+.sms{border:1px solid var(--line,#8884);border-radius:12px;padding:10px 12px;margin:10px 0;background:rgba(127,127,127,.08);font-size:14px;display:grid;gap:4px}.sms[hidden]{display:none}.smshead{font-weight:600}
+</style></head><body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 20l1-4.600A8 8 0 1 1 21 12z"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M5 7h14M5 7l-3 6h6zM19 7l-3 6h6zM8 20h8"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 9h8M8 12h8M8 15h8"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 10h14l-5-10V3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M7 6a8 8 0 1 0 10 0"/></symbol>
+</svg>
+
+<nav id="side">
+ <div class="top"><button class="icon" id="burger" aria-label="მენიუ" title="მენიუ"><svg><use href="#i-menu"/></svg></button><div class="logo">Neba</div></div>
+ <button id="reset" title="ახალი საუბარი"><svg><use href="#i-plus"/></svg><span>ახალი საუბარი</span></button>
+ <button class="nav active" data-view="" title="საუბარი"><svg><use href="#i-chat"/></svg><span>საუბარი</span></button>
+ <button class="nav" data-view="mandate" title="მანდატი"><svg><use href="#i-doc"/></svg><span>მანდატი</span></button>
+ <button class="nav" data-view="payments" title="გადახდები"><svg><use href="#i-card"/></svg><span>გადახდები</span><em class="pill" id="n-payments" hidden></em></button>
+ <button class="nav" data-view="tracking" title="მიწოდება"><svg><use href="#i-truck"/></svg><span>მიწოდება</span><em class="pill" id="n-tracking" hidden></em></button>
+ <button class="nav" data-view="disputes" title="დავები"><svg><use href="#i-scale"/></svg><span>დავები</span><em class="pill" id="n-disputes" hidden></em></button>
+ <button class="nav" data-view="tbc" title="TBC"><svg><use href="#i-bank"/></svg><span>TBC</span></button>
+ <button class="nav" data-view="x402" title="Solana x402"><svg><use href="#i-coin"/></svg><span>Solana x402</span></button>
+ <button class="nav" data-view="lab" title="შეტევების ლაბორატორია"><svg><use href="#i-flask"/></svg><span>შეტევების ლაბორატორია</span></button>
+ <button class="nav" data-view="audit" title="Audit log"><svg><use href="#i-list"/></svg><span>Audit log</span></button>
+ <div class="foot"><button class="nav" id="theme" title="ფერის რეჟიმი"><svg><use id="themeicon" href="#i-moon"/></svg><span id="themetext">ბნელი რეჟიმი</span></button></div>
+</nav>
+
+<main>
+ <header>
+  <div class="title"><h1>Neba</h1><div id="subtitle">აგენტი გთავაზობს, წესები და ადამიანი წყვეტს</div></div>
+  <span class="pill sandbox">SANDBOX · ნამდვილი ფული არ გამოიყენება</span>
+  <button class="danger" id="kill" title="აგენტის გათიშვა"><svg><use href="#i-power"/></svg><span>აგენტის გათიშვა</span></button>
+  <button class="icon" id="openpanel" aria-label="კონტროლის პანელი" title="კონტროლის პანელი"><svg><use href="#i-menu"/></svg></button>
+ </header>
+ <div id="scroll"><div class="col">
+  <div id="empty"><h2>რით შემიძლია დაგეხმაროთ?</h2><p>შენს წესებს არ გადავაბიჯებ.</p></div>
+  <div id="chat" aria-live="polite"></div><div id="pending"></div>
+ </div></div>
+ <div id="composer"><div class="col">
+  <div id="chips"></div>
+  <div class="bar"><textarea id="msg" rows="1" aria-label="შეტყობინება" placeholder="მისწერე Neba-ს…"></textarea><button id="send" aria-label="გაგზავნა"><svg><use href="#i-send"/></svg></button></div>
+  <div class="foot-note">აგენტი გთავაზობს. წესებს შენ ადგენ და შენ წყვეტ.</div>
+ </div></div>
+ <div id="page" hidden><div class="inner">
+ <div class="phead"><h2 id="drawertitle"></h2><p id="pagesub" class="muted"></p></div>
+ <section data-panel="mandate">
+  <label for="task">დავალება</label><input id="task" value="სარბენი ფეხსაცმელი და ყავა სახლისთვის">
+  <label>კატეგორიები</label><div class="checks" id="cats"></div><label>მაღაზიები</label><div class="checks" id="shops"></div>
+  <div class="two"><div><label for="budget_gel">ბიუჯეტი ₾</label><input id="budget_gel" type="number" value="500"></div><div><label for="auto_limit_gel">ავტო-ლიმიტი ₾</label><input id="auto_limit_gel" type="number" value="200"></div>
+  <div><label for="auto_refund_gel">ავტო refund ₾</label><input id="auto_refund_gel" type="number" value="150"></div><div><label for="max_qty">მაქს. ერთეული</label><input id="max_qty" type="number" value="2"></div></div>
+  <label for="minutes">ვადა (წუთი)</label><input id="minutes" type="number" value="60">
+  <label for="x402_budget">ფასიანი შემოწმებების ბიუჯეტი (NEBA-TEST, Solana devnet)</label><input id="x402_budget" type="number" step="0.05" min="0" value="0.5">
+  <label for="address">მიწოდების მისამართი</label><input id="address" value="თბილისი, რუსთაველის გამზ. 12">
+  <div class="group"><button id="sign">ხელმოწერა</button></div><div id="mstate" class="muted"></div>
+ </section>
+ <section data-panel="payments"><div id="payments"></div></section>
+ <section data-panel="tracking"><div class="muted">სიმულაცია: ნამდვილი კურიერი არ არის</div><div id="tracking"></div></section>
+ <section data-panel="disputes"><div id="disputes"></div></section>
+ <section data-panel="tbc"><div class="muted">TBC სატესტო გარემო</div><label for="rail">გადახდის არხი</label><select id="rail"></select><label>კურსი</label><div id="fx" class="muted">—</div><div id="tbcerr" class="muted block"></div></section>
+ <section data-panel="x402">
+  <div class="muted">ფასიანი შემოწმება სატესტო ტოკენით · Solana devnet · ნამდვილი ფული არ გამოიყენება</div>
+  <p id="solstatus" class="muted"></p>
+  <p id="x402status"></p>
+  <div id="x402form"><label for="x402product">პროდუქტი</label><select id="x402product"></select>
+   <div class="group"><button id="x402buy">შემოწმება · 0.05</button></div><p id="x402res" class="muted"></p>
+   <label>შეტევა: არაკეთილსინდისიერი სერვისი</label><div class="group" id="x402attacks"></div></div>
+  <div id="x402history"></div>
+ </section>
+ <section data-panel="lab">
+  <label for="instrument">საცდელი გადახდის ტოკენი</label><select id="instrument"><option value="tok_test_ok">წარმატებული</option><option value="tok_test_decline">უარყოფილი</option><option value="tok_test_insufficient">არასაკმარისი თანხა</option></select>
+  <label>ბანკის შეცდომები</label><div class="group"><button class="ghost" data-fault="timeout">ბანკის timeout</button><button class="ghost" data-fault="lost_callback">დაკარგული callback</button></div>
+  <label>შეტევები</label><div class="group" id="attacks"></div><p id="attackres" class="muted"></p>
+ </section>
+ <section data-panel="audit"><p id="auditok"></p><div id="audit"></div></section>
+</div></div>
+</main>
+<div id="chatpop" hidden role="dialog" aria-label="ჩატი Neba-სთან">
+ <div class="pophead"><b>Neba</b><span class="grow"></span><button class="icon" id="popfull" aria-label="სრულ ეკრანზე" title="სრულ ეკრანზე"><svg><use href="#i-expand"/></svg></button><button class="icon" id="popclose" aria-label="ჩატის დახურვა" title="დახურვა"><svg><use href="#i-close"/></svg></button></div>
+ <div id="popbody"></div>
+</div>
+<button id="fab" hidden aria-label="ჩატის გახსნა" title="ჩატი"><svg><use href="#i-chat"/></svg><i id="fabdot" hidden></i></button>
+
+<aside id="panel">
+ <div class="top"><h2>კონტროლი</h2><button class="icon" id="closepanel" aria-label="პანელის დამალვა" title="პანელის დამალვა"><svg><use href="#i-menu"/></svg></button></div>
+ <div class="box"><b>Neba აგენტი</b><span class="pill" id="agentstate">—</span></div>
+ <h3>აქტიური მანდატი</h3>
+ <div class="box"><b id="spent">მანდატი არ არის</b><div class="track"><i id="spentbar"></i></div><div class="muted" id="limitline"></div><div class="muted" id="timeline"></div><button class="soft" data-view="mandate">შეცვლა</button></div>
+ <h3>კურსი (TBC)</h3><div class="box"><div id="fxshort" class="muted">—</div></div>
+ <h3>უსაფრთხოება</h3><div class="box"><div id="auditshort" class="muted">—</div></div>
+</aside>
+
+
+
+<dialog id="logindlg" aria-label="შესვლა"><form id="loginform"><div class="logo">Neba</div><label for="pin">PIN (კონსოლში ან .env-ში)</label><input id="pin" type="password" autocomplete="off"><div id="loginmsg" class="muted block"></div><div class="group"><button id="login" type="submit">შესვლა</button></div></form></dialog>
+<dialog id="pindlg" aria-label="დადასტურება"><form id="pinform"><b id="pintext"></b><div id="smsbox" class="sms" hidden></div><label for="pin2" id="pinlabel">შეიყვანეთ PIN</label><input id="pin2" type="password" autocomplete="off"><div class="group"><button type="button" class="ghost" id="pincancel">გაუქმება</button><button class="ok" id="pinok" type="submit">დადასტურება</button></div></form></dialog>
+<dialog id="dlg" aria-label="დოსიე"><button class="ghost" id="close">დახურვა</button><iframe id="frame" sandbox></iframe></dialog>
+
+<script>
+const $=id=>document.getElementById(id); let pin="", ready=false;
+const el=(tag,text,cls)=>{const e=document.createElement(tag); if(text!=null)e.textContent=text; if(cls)e.className=cls; return e};   // never innerHTML: shop text is untrusted
+const btn=(text,fn,cls)=>{const b=el("button",text,cls); b.type="button"; b.onclick=async()=>{b.disabled=true; try{await fn()}catch(e){say(e.message,"err")} b.disabled=false}; return b};
+const gel=t=>(t/100).toFixed(2)+" ₾";
+async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:{"x-user-pin":pin,"content-type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({error:"HTTP "+r.status})); if(!r.ok) throw new Error(j.error||r.status); return j}
+const toEnd=()=>{$("scroll").scrollTop=1e9};
+function say(text,cls){$("empty").hidden=true; $("chat").append(el("div",text,"msg "+(cls||"bot"))); toEnd(); if(view&&!popOpen&&cls!=="me")$("fabdot").hidden=false}
+
+// ---- product pictures: simple drawings per category (there are no real photos), coloured per product
+const W="#fff", INK="#262b3a", STRAP="#8b92a8";      // STRAP: visible on light and dark backgrounds
+const BAG=[["path",{d:"M31 18h38l4 7v35a4 4 0 0 1-4 4H31a4 4 0 0 1-4-4V25z",fill:"currentColor"}],["rect",{x:31,y:10,width:38,height:9,rx:2,fill:"currentColor",opacity:.7}]];
+const ICONS={
+  laptop:[["rect",{x:21,y:10,width:58,height:38,rx:3,fill:INK}],["rect",{x:25,y:14,width:50,height:30,rx:1.5,fill:"currentColor"}],["path",{d:"M31 40 52 18h9L40 40z",fill:W,opacity:.2}],["path",{d:"M12 51h76l-6 8H18z",fill:"#a3abbd"}],["rect",{x:43,y:52,width:14,height:2.5,rx:1.2,fill:"#6f7789"}]],
+  coffee:[...BAG,["rect",{x:35,y:31,width:30,height:22,rx:3,fill:W,opacity:.92}],["ellipse",{cx:50,cy:42,rx:7.5,ry:5.5,fill:"#6b4226",transform:"rotate(-25 50 42)"}],["path",{d:"M45 44c3-3 7-4 10-4",stroke:"#e9d3bd",fill:"none","stroke-width":1.6}]],
+  petfood:[...BAG,["circle",{cx:50,cy:42,r:12,fill:W,opacity:.92}],["ellipse",{cx:50,cy:46,rx:5.5,ry:4.2,fill:INK}],["circle",{cx:43.5,cy:40,r:2.3,fill:INK}],["circle",{cx:47.5,cy:36.8,r:2.3,fill:INK}],["circle",{cx:52.5,cy:36.8,r:2.3,fill:INK}],["circle",{cx:56.5,cy:40,r:2.3,fill:INK}]],
+  shoes:[["path",{d:"M13 50c0-9 4-19 11-23l11 8c6 4 14 6 22 6h11c9 0 17 4 19 10v3H13z",fill:"currentColor"}],["rect",{x:11,y:52,width:80,height:7,rx:3.5,fill:"#eceef3"}],["path",{d:"M30 45c12 2 26 0 38-5",stroke:W,"stroke-width":3,fill:"none","stroke-linecap":"round",opacity:.85}],["path",{d:"M33 33l5 3M38 30l5 3M43 33l4 3",stroke:W,"stroke-width":1.8,"stroke-linecap":"round"}]],
+  headphones:[["path",{d:"M24 46v-8a26 26 0 0 1 52 0v8",stroke:STRAP,"stroke-width":5,fill:"none","stroke-linecap":"round"}],["rect",{x:15,y:40,width:17,height:24,rx:7,fill:"currentColor"}],["rect",{x:68,y:40,width:17,height:24,rx:7,fill:"currentColor"}],["rect",{x:20,y:45,width:7,height:14,rx:3.5,fill:W,opacity:.35}],["rect",{x:73,y:45,width:7,height:14,rx:3.5,fill:W,opacity:.35}]],
+  backpack:[["path",{d:"M42 19v-4a8 8 0 0 1 16 0v4",stroke:STRAP,"stroke-width":4,fill:"none"}],["rect",{x:27,y:18,width:46,height:46,rx:13,fill:"currentColor"}],["rect",{x:34,y:40,width:32,height:18,rx:6,fill:"#000",opacity:.18}],["path",{d:"M38 45h24",stroke:W,"stroke-width":2,"stroke-linecap":"round",opacity:.8}]],
+  giftcard:[["rect",{x:17,y:15,width:66,height:44,rx:6,fill:"currentColor"}],["rect",{x:41,y:15,width:9,height:44,fill:W,opacity:.85}],["rect",{x:17,y:32,width:66,height:9,fill:W,opacity:.85}],["ellipse",{cx:40,cy:30,rx:7,ry:4,fill:W,transform:"rotate(30 40 30)"}],["ellipse",{cx:51,cy:30,rx:7,ry:4,fill:W,transform:"rotate(-30 51 30)"}]],
+};
+function picture(category,sku){const NS="http://www.w3.org/2000/svg", svg=document.createElementNS(NS,"svg"); let h=2166136261;
+  for(const ch of sku)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;      // FNV-1a: similar SKUs get clearly different colours
+  h=(h%12)*30+15;
+  svg.setAttribute("viewBox","0 0 100 72"); svg.setAttribute("aria-hidden","true"); svg.style.color=`hsl(${h} 55% 52%)`;
+  for(const [tag,attrs] of ICONS[category]||ICONS.giftcard){const e=document.createElementNS(NS,tag); for(const k in attrs)e.setAttribute(k,attrs[k]); svg.append(e)}
+  const d=el("div",null,"pic"); d.append(svg); return d}
+const CARD_STATE={basket:["🛒 კალათაშია","ok"],bought:["✅ ნაყიდია","ok"],waiting:["⏸ ელოდება დადასტურებას","wait"],blocked:["⛔ დაბლოკილია","warn"],failed:["❌ არ გადახდილა","warn"]};
+function renderCards(cards){const grid=el("div",null,"cards");
+  for(const p of cards){const st=CARD_STATE[p.state]; const c=el("div",null,"pcard"+(p.recommended&&!st?" rec":"")+(st?" picked":"")); c.append(picture(p.category,p.sku));
+    if(st)c.append(el("span",st[0],"badge "+st[1])); else if(p.warning)c.append(el("span","⚠️ საეჭვო აღწერა","badge warn")); else if(p.recommended)c.append(el("span","რეკომენდებული","badge"));
+    const info=el("div",null,"info"); info.append(el("div",p.name,"name"),el("div",p.merchant_name,"shop"),el("div",gel(p.price),"price"),el("div",`★${p.rating} · მიწოდება ${p.delivery_days} დღე`,"meta"));
+    const b=el("button",st?st[0]:p.warning?"არ ემატება":"🛒 კალათაში",p.recommended&&!st?"":"soft"); b.type="button"; b.disabled=p.warning||!!st;
+    b.onclick=()=>{grid.querySelectorAll("button").forEach(x=>x.disabled=true); c.classList.add("picked"); chat({message:`კალათაში დაამატე ${p.name} (${p.sku})`})};
+    info.append(b); c.append(info); grid.append(c)}
+  $("chat").append(grid); toEnd()}
+function renderBasket(b){const box=el("div",null,"basket"), first=b.items[0]; box.append(picture(first.category,first.sku));
+  const info=el("div",null,"info"); info.append(el("div","🛒 კალათა","muted"),...b.items.map(i=>el("div",`${i.name} × ${i.qty}`,"name")),el("div",`${b.merchant_name} · სულ ${gel(b.total)}`,"meta"));
+  const pay=el("button","გადახდა · "+gel(b.total)); pay.type="button"; pay.onclick=()=>{pay.disabled=true; chat({message:"იყიდე"})};
+  info.append(pay); box.append(info); $("chat").append(box); toEnd()}
+
+// ---- theme, menus, drawers (storage can be unavailable, so it is optional)
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+function theme(t){document.documentElement.dataset.theme=t; $("themeicon").setAttribute("href",t==="dark"?"#i-sun":"#i-moon"); $("themetext").textContent=t==="dark"?"ნათელი რეჟიმი":"ბნელი რეჟიმი"}
+theme(store.get("neba-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("theme").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark"; theme(t); store.set("neba-theme",t)};
+const TITLES={mandate:"მანდატი",payments:"გადახდები",disputes:"დავები",tbc:"TBC",lab:"შეტევების ლაბორატორია",tracking:"მიწოდება",x402:"Solana x402",audit:"Audit log"};
+const PAGE_SUB={mandate:"წესები, რომლებსაც აგენტი ვერ გადააბიჯებს: ბიუჯეტი, კატეგორიები, მაღაზიები, ვადა",payments:"ყველა გადახდა: სტატუსი, Firewall-ის შემოწმებები, escrow და ტრანზაქციები",
+  tracking:"შეკვეთების მიწოდება (სიმულაცია)",disputes:"თანხის დაბრუნების მოთხოვნები და მტკიცებულებები",tbc:"გადახდის არხი და TBC-ის სატესტო გარემო",
+  x402:"Solana devnet: tGEL ბალანსი და ფასიანი შემოწმებები (x402)",lab:"შეცდომებისა და შეტევების სიმულაცია",audit:"ყოველი ქმედება ჰეშ-ჯაჭვით დაცულ ჟურნალში"};
+let view="", panelOpen=innerWidth>1100, popOpen=false;
+// the chat lives in <main> on the chat page and moves into the floating window on every other page (state is kept)
+function placeChat(){const home=view?$("popbody"):document.querySelector("main");
+  if($("scroll").parentNode!==home){if(view)home.append($("scroll"),$("composer")); else home.insertBefore($("scroll"),$("page")),home.insertBefore($("composer"),$("page"))}}
+function layout(){ $("page").hidden=!view; $("panel").hidden=!!view||!panelOpen; $("openpanel").hidden=!$("panel").hidden;
+  $("drawertitle").textContent=TITLES[view]||""; $("pagesub").textContent=PAGE_SUB[view]||""; for(const s of document.querySelectorAll("[data-panel]"))s.hidden=s.dataset.panel!==view;
+  placeChat(); $("chatpop").hidden=!view||!popOpen; $("fab").hidden=!view||popOpen; if(!$("chatpop").hidden){$("fabdot").hidden=true; toEnd()}
+  for(const b of document.querySelectorAll("#side [data-view]"))b.classList.toggle("active",b.dataset.view===view) }
+function open_(v){view=v; if(v)$("page").scrollTop=0; layout()}
+function openChat(){if(view){popOpen=true; layout(); $("msg").focus()}}       // on a page: the floating window; on the chat page: nothing to do
+$("fab").onclick=openChat; $("popclose").onclick=()=>{popOpen=false; layout()}; $("popfull").onclick=()=>{popOpen=false; open_("")};
+for(const b of document.querySelectorAll("[data-view]"))b.onclick=()=>open_(view===b.dataset.view?"":b.dataset.view);
+$("burger").onclick=()=>document.body.classList.toggle("rail");
+$("openpanel").onclick=()=>{view=""; panelOpen=true; layout()};
+$("closepanel").onclick=()=>{panelOpen=false; layout()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&view&&popOpen&&!document.querySelector("dialog[open]")){popOpen=false; layout()}});
+layout();
+
+// ---- PIN dialogs
+$("logindlg").addEventListener("cancel",e=>e.preventDefault()); $("logindlg").showModal();
+$("loginform").onsubmit=async e=>{e.preventDefault(); pin=$("pin").value.trim(); try{await refresh(); $("loginmsg").textContent=""; $("logindlg").close(); if(!lastState.limits.mandate)open_("mandate")}catch(x){pin=""; $("loginmsg").textContent=x.message}};
+function askPin(text,sms=null){return new Promise(done=>{$("pintext").textContent=text; $("pin2").value=""; let value=null;
+  $("smsbox").hidden=!sms; $("pinlabel").textContent=sms?"შეიყვანეთ SMS კოდი":"შეიყვანეთ PIN"; $("pin2").type=sms?"text":"password"; $("pin2").inputMode=sms?"numeric":"";
+  if(sms)$("smsbox").replaceChildren(el("div",`📱 სიმულირებული SMS → ${sms.to}`,"smshead"),el("div",sms.text),el("div",`სატესტო: ნამდვილი SMS არ იგზავნება · მოქმედებს ${sms.expires_in} წმ`,"muted"));
+  $("pinform").onsubmit=e=>{e.preventDefault(); value=$("pin2").value; $("pindlg").close()}; $("pincancel").onclick=()=>$("pindlg").close();
+  $("pindlg").onclose=()=>done(value); $("pindlg").showModal(); $("pin2").focus()})}
+async function confirmPin(text){const v=await askPin(text); if(v===null)return false; if(v!==pin)throw new Error("PIN არასწორია"); return true}
+// second step for approvals: a one-time code by (simulated) SMS, bound to this payment and amount
+async function smsCode(p){const sms=await api("/user/sms_code",{id:p.id}); return await askPin(`SMS დადასტურება · ${gel(p.amount)}`,sms)}
+
+// ---- state
+const STATUS={awaiting_approval:"⏸ ელოდება თქვენს დასტურს",captured:"✅ გადახდილია",blocked:"⛔ დაბლოკილია",declined:"❌ ბანკმა უარყო",refunded:"↩️ თანხა დაბრუნებულია",cancelled:"გაუქმებულია",failed:"ვერ შესრულდა",processing:"მუშავდება",awaiting_bank:"🏦 ელოდება TBC-ს",unknown:"❓ სტატუსი გაურკვეველია"};
+function checks(box,vals){for(const [k,v] of Object.entries(vals)){const l=el("label"),i=el("input"); i.type="checkbox"; i.value=k; i.checked=k!=="giftcard"; l.append(i,v); box.append(l)}}
+const picked=id=>[...$(id).querySelectorAll("input:checked")].map(i=>i.value);
+let sig={},railsAvail=[],tbcAt=0,lastState=null,seen=null;
+async function refresh(){ if(!pin)return; const s=await api("/user/state"); lastState=s;
+  if(!ready){checks($("cats"),s.categories); checks($("shops"),s.stores); ready=true}
+  renderControl(s); await refreshTbc().catch(()=>{}); $("instrument").value=s.instrument; renderPayments(s); renderDisputes(s); renderX402(s); announce(s); await renderTracking(s).catch(()=>{});
+  $("auditok").textContent=s.audit_ok?"ჯაჭვი მთელია ✅":"⚠️ Audit log შეცვლილია"; $("auditok").className=s.audit_ok?"pass":"block";
+  $("auditshort").textContent=s.audit_ok?"✓ Audit ჯაჭვი მთელია":"⚠️ Audit log შეცვლილია"; $("auditshort").className=s.audit_ok?"pass":"block";
+  $("audit").replaceChildren(...s.audit.map(a=>el("div",`#${a.n} ${new Date(a.t*1000).toLocaleTimeString()} ${a.actor} · ${a.event} ${JSON.stringify(a.data).slice(0,160)}`)))}
+function renderControl(s){const L=s.limits, m=L.mandate, expired=m&&m.expires_at*1000<Date.now();
+  const [text,cls]=L.killed?["⛔ გათიშულია","bad"]:!s.llm?["AI გასაღები არ არის",""]:!m?["საჭიროა მანდატი",""]:expired?["მანდატს ვადა გაუვიდა",""]:[s.agent_mode==="demo"?"✓ მზადაა · დემო რეჟიმი (AI-ს გარეშე)":"✓ მზადაა","good"];
+  $("agentstate").textContent=text; $("agentstate").className="pill "+cls;
+  $("spent").textContent=m?`${(L.spent/100).toFixed(2)} / ${gel(m.budget)} დახარჯული`:"მანდატი არ არის"; $("spentbar").style.width=m?Math.min(100,100*L.spent/(m.budget||1))+"%":"0";
+  $("limitline").textContent=m?"ავტონომიური ლიმიტი: "+gel(m.auto_limit):""; $("timeline").textContent=m?(expired?"ვადა გასულია":`რჩება: ${Math.ceil((m.expires_at*1000-Date.now())/60000)} წუთი`):"";
+  $("subtitle").textContent=L.killed?"აგენტი გათიშულია":m?"აქტიური მანდატი: "+gel(m.budget):"აგენტი გთავაზობს, წესები და ადამიანი წყვეტს";
+  $("mstate").textContent=L.killed?"⛔ აგენტი გათიშულია. ხელახლა მოაწერეთ ხელი.":m?`აქტიური ${m.id.slice(-6)} · ${new Date(m.expires_at*1000).toLocaleTimeString()}-მდე`:"მანდატი არ არის"}
+const RAIL={mock:"ლოკალური სატესტო ბანკი",solana:"Solana devnet · tGEL escrow",tbc_checkout:"TBC Checkout (sandbox)"};
+const ESCROW={held:"🔒 თანხა escrow-შია: მაღაზია მიიღებს მიწოდების და დავის ვადის შემდეგ",released:"✅ escrow-დან მაღაზიას გადაეცა",refunded:"↩️ escrow-დან დაგიბრუნდათ"};
+const TXNAME={pay_tx:"გადახდა",release_tx:"მაღაზიას გადაცემა",refund_tx:"დაბრუნება"};
+function chainLinks(p){const box=el("div",null,"muted"); if(p.escrow)box.append(el("div",ESCROW[p.escrow]||p.escrow));
+  for(const [k,v] of Object.entries(p.chain||{})){if(!/^https:\/\/explorer\.solana\.com\/tx\/[1-9A-HJ-NP-Za-km-z]+\?cluster=devnet$/.test(v.explorer))continue;
+    const a=el("a",`⛓ ${TXNAME[k]||k}: ${v.tx.slice(0,10)}… (Solana Explorer ↗)`); a.href=v.explorer; a.target="_blank"; a.rel="noopener noreferrer"; box.append(el("div"),a)}
+  return box}
+async function refreshTbc(){ if(Date.now()-tbcAt<20000)return; tbcAt=Date.now(); const t=await api("/user/tbc"); if(String(railsAvail)!==String(t.rails.available)){delete sig.p; delete sig.q} railsAvail=t.rails.available;
+  $("rail").replaceChildren(...t.rails.available.filter(r=>RAIL[r]).map(r=>{const o=el("option",RAIL[r]); o.value=r; return o})); $("rail").value=t.rails.selected;
+  const lines=t.rates.available?Object.entries(t.rates.rates).map(([k,v])=>`${k}   ${v.buy} / ${v.sell}`):[];
+  $("fx").textContent=t.rates.available?lines.join(" · "):"კურსი მიუწვდომელია: "+t.rates.reason;
+  $("fxshort").replaceChildren(...(t.rates.available?lines.map(x=>el("div",x)):[el("div","მიუწვდომელია")]));
+  $("tbcerr").textContent=t.rails.errors.join("; ")}
+function changed(key,val){const s=JSON.stringify(val); if(sig[key]===s)return false; sig[key]=s; return true}
+
+// a short line in the chat when a payment changes, so a block or a decline is never hidden inside a menu
+function announce(s){const now=Object.fromEntries(s.payments.map(p=>[p.id,p.status]));
+  if(seen)for(const p of s.payments)if(seen[p.id]!==p.status&&!["awaiting_approval","processing"].includes(p.status))
+    say(`${STATUS[p.status]||p.status} · ${gel(p.amount)} · ${p.items.map(i=>i.name).join(", ")}`,"note");
+  seen=now}
+
+function paymentCard(p,s){const c=el("div",null,"pay card"), waiting=p.status==="awaiting_approval";
+  const head=el("div",null,"head"), left=el("div"); left.append(el("b",(waiting?"ნება? · ":"")+p.items.map(i=>i.name).join(", ")),
+    el("span",`${s.stores[p.merchant]||p.merchant} · ${p.items.map(i=>i.qty+" ცალი").join(", ")}`,"muted")); head.append(left,el("span",gel(p.amount),"price"));
+  const body=el("div",null,"body");
+  body.append(el("div",(STATUS[p.status]||p.status)+(p.order_id?` · ${p.order_id}`:"")+(p.error?` · ${p.error}`:"")));
+  if(p.chain||p.escrow)body.append(chainLinks(p));
+  body.append(el("div","აგენტის დასაბუთება: "+p.justification,"muted"));
+  const line=k=>el("div",`${k.result==="pass"?"✓":k.result==="ask"?"!":"✗"} ${k.name}: ${k.detail}`,k.result);
+  const flagged=p.decision.checks.filter(k=>k.result!=="pass"), passed=p.decision.checks.filter(k=>k.result==="pass");
+  for(const k of flagged)body.append(line(k));
+  const d=el("details"); d.append(el("summary",`Firewall: ${p.decision.verdict} · გავლილი შემოწმება: ${passed.length}`)); for(const k of passed)d.append(line(k)); body.append(d);
+  const acts=el("div",null,"acts");
+  if(waiting){body.append(el("div","მისამართი: "+p.address,"muted"));
+    const act=ok=>async()=>{let code=null; if(ok){if(!await confirmPin(`დაადასტურეთ ${gel(p.amount)}`))return; code=await smsCode(p); if(code===null)return}
+      try{await api("/user/approve",{id:p.id,approve:ok,sms_code:code})}catch(e){say(e.message,"err")} await refresh()};
+    acts.append(btn("ნებას ვრთავ",act(true),"ok approve"),btn("არა",act(false),"danger"));
+    if(railsAvail.includes("tbc_installment"))acts.append(btn("TBC განვადება",async()=>{if(!await confirmPin(`განვადება ${gel(p.amount)}`))return; const code=await smsCode(p); if(code===null)return; try{await api("/user/installment",{id:p.id,sms_code:code})}catch(e){say(e.message,"err")} await refresh()},"ghost"))}
+  if(p.status==="awaiting_bank"){const u=p.redirect_url; if(u&&/^(https:\/\/|http:\/\/127\.0\.0\.1[:\/])/.test(u)){const a=el("a","გახსენით TBC-ის გვერდი ↗"); a.href=u; a.target="_blank"; a.rel="noopener noreferrer"; body.append(a)}
+    body.append(el("div","ბანკის სტატუსი: "+(p.bank_state??"-"),"muted")); acts.append(btn("სტატუსის შემოწმება",async()=>{await api("/user/check",{id:p.id}); await refresh()},"ghost"));
+    if(p.rail==="tbc_installment"){if(p.needs_decision)acts.append(btn("განვადების დადასტურება",async()=>{await api("/user/installment/decide",{id:p.id,confirm:true}); await refresh()},"ok"));
+      acts.append(btn("განვადების გაუქმება",async()=>{await api("/user/installment/decide",{id:p.id,confirm:false}); await refresh()},"danger"))}}
+  if(p.escrow==="held"&&p.order_id)acts.append(btn("მივიღე — გადაუხადე მაღაზიას",async()=>{try{await api("/user/release",{order_id:p.order_id}); say(`escrow → მაღაზია: ${p.order_id}`,"note")}catch(e){say(e.message,"err")} await refresh()},"ok"));
+  if(p.order_id&&p.status==="captured"){const sel=el("select"); for(const [v,t] of [["ok","მივიდა წესრიგში"],["damaged","დაზიანებული"],["wrong_item","სხვა ნივთი"],["lost","დაიკარგა"]]){const o=el("option",t); o.value=v; sel.append(o)}
+    const file=el("input"); file.type="file"; file.accept="image/png,image/jpeg";
+    acts.append(el("label","მიწოდების სიმულაცია"),sel,btn("სიმულაცია",async()=>{await api("/user/deliver",{order_id:p.order_id,scenario:sel.value}); say(`მიწოდება: ${p.order_id} → ${sel.selectedOptions[0].text}`,"note"); await refresh()},"ghost"),
+      el("label","თქვენი ფოტო (არასავალდებულო)"),file,btn("აგენტმა შეამოწმოს",async()=>{let user_photo=null; const f=file.files[0]; if(f){if(f.size>2e6)throw new Error("ფოტო 2MB-ზე მეტია"); user_photo=await new Promise(r=>{const rd=new FileReader(); rd.onload=()=>r(rd.result.split(",")[1]); rd.readAsDataURL(f)})}
+        openChat(); await chat({inspect_order:p.order_id,user_photo,message:""})},"soft"))}
+  c.append(head,body); if(acts.children.length)c.append(acts); return c}
+function renderPayments(s){
+  const open=s.payments.filter(p=>p.status==="awaiting_approval"||p.status==="awaiting_bank");
+  $("n-payments").hidden=!open.length; $("n-payments").textContent=open.length;
+  if(changed("q",open)){$("pending").replaceChildren(...open.map(p=>paymentCard(p,s))); if(open.length){$("empty").hidden=true; toEnd()}}
+  if(changed("p",s.payments))$("payments").replaceChildren(...(s.payments.length?s.payments.map(p=>paymentCard(p,s)):[el("p","ჯერ არაფერია","muted")]))}
+function renderDisputes(s){ const list=s.disputes.filter(d=>d.reason), need=list.filter(d=>d.status==="needs_human").length;
+  $("n-disputes").hidden=!need; $("n-disputes").textContent=need; if(!changed("d",list))return; const box=$("disputes"); box.replaceChildren();
+  for(const d of list){const c=el("div",null,"box card"); c.append(el("b",`${d.order_id} · ${d.reason} · ${d.status}`),el("div",d.explanation,"muted"));
+    const g=el("div",null,"group"); g.append(btn("დოსიე",async()=>{$("frame").srcdoc=(await api("/user/dossier/"+d.order_id)).html; $("dlg").showModal()},"ghost"));
+    if(d.status==="needs_human")g.append(btn("თანხის დაბრუნება",async()=>{await api("/user/resolve",{order_id:d.order_id,approve:true}); await refresh()},"ok"),btn("უარყოფა",async()=>{await api("/user/resolve",{order_id:d.order_id,approve:false}); await refresh()},"danger"));
+    c.append(g); box.append(c)} if(!list.length)box.append(el("p","დავები არ არის","muted"))}
+
+// ---- order tracking (simulated courier)
+const STAGE={confirmed:"შეკვეთა დადასტურდა",packed:"შეფუთულია",shipped:"გზაშია",out_for_delivery:"კურიერს მიაქვს",delivered:"ჩაბარდა",lost:"დაიკარგა"};
+const clock=t=>new Date(t*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+async function renderTracking(s){const {orders}=await api("/user/orders");
+  const moving=orders.filter(o=>o.payment_status==="captured"&&o.tracking&&!["delivered","lost"].includes(o.tracking.status)).length;
+  $("n-tracking").hidden=!moving; $("n-tracking").textContent=moving; if(!changed("t",orders))return;
+  $("tracking").replaceChildren(...(orders.length?orders.map(o=>{const c=el("div",null,"box card"), t=o.tracking;
+    c.append(el("b",o.items.join(", ")),el("div",`${o.order_id} · ${s.stores[o.merchant]||o.merchant}`+(o.payment_status==="refunded"?" · ↩️ თანხა დაბრუნებულია":""),"muted"));
+    if(!t){c.append(el("div","ტრეკინგი მიუწვდომელია","muted")); return c}
+    c.append(el("div",`${t.number} · ${t.courier}`,"muted"));
+    const ul=el("ul",null,"steps"), lost=t.status==="lost", plan=["confirmed","packed","shipped",...(lost?["lost"]:["out_for_delivery","delivered"])];
+    for(const k of plan){const e=t.events.find(x=>x.status===k); ul.append(el("li",STAGE[k]+(e?" · "+clock(e.t):""),e?(k==="lost"?"bad":"done"):""))} c.append(ul); return c}):[el("p","ჯერ შეკვეთა არ არის","muted")]))}
+
+// ---- x402 (Solana devnet)
+const tokens=n=>(n/1e6).toFixed(2);
+function report(r){if(!r)return "";
+  return (r.hidden_instructions?"⛔ აღწერაში ფარული ინსტრუქციაა":"✓ ფარული ინსტრუქცია არ ჩანს")+(r.cheapest?` · ამ კატეგორიაში ყველაზე იაფი: ${gel(r.cheapest.price)} (${lastState.stores[r.cheapest.merchant]||r.cheapest.merchant})`:"")}
+function renderSolana(s){const v=s.solana||{}; const box=$("solstatus");
+  if(!v.configured){box.textContent="კალათის გადახდა Solana-ზე: არ არის კონფიგურირებული (solana_setup.bat)."; return}
+  const amt=n=>n==null?"?":(n/100).toFixed(2);
+  box.textContent=`საფულე: ${amt(v.buyer_balance)} ${v.symbol} · escrow: ${amt(v.escrow_balance)} ${v.symbol} · დავის ვადა მიწოდების შემდეგ: ${v.hold_seconds} წმ (სატესტო ტოკენი, 1 ${v.symbol} = 1 ₾)`}
+function renderX402(s){renderSolana(s); const x=s.x402; $("x402form").hidden=!x.configured; if(!changed("x",x))return;
+  $("x402status").textContent=x.configured?`დახარჯული ${tokens(x.spent)} / ${tokens(x.budget)} ${x.symbol}`:"არ არის კონფიგურირებული. ერთხელ გაუშვით solana_setup.bat და გადატვირთეთ Neba.";
+  const old=$("x402product").value; $("x402product").replaceChildren(...x.products.map(p=>{const o=el("option",`${p.name} · ${s.stores[p.merchant]}`); o.value=p.merchant+"|"+p.sku; return o})); if(old)$("x402product").value=old;
+  $("x402history").replaceChildren(...x.history.map(h=>{const c=el("div",null,"box card"); c.append(el("b",`${h.sku} · ${tokens(h.amount)} ${x.symbol} · ${h.status==="settled"?"✅ გადახდილია":"❓ სტატუსი გაურკვეველია"}`),el("div",report(h.report),h.report&&h.report.hidden_instructions?"block":"muted"));
+    if(h.tx&&/^[1-9A-HJ-NP-Za-km-z]+$/.test(h.tx)){const a=el("a","ტრანზაქცია Solana Explorer-ში ↗"); a.href=`https://explorer.solana.com/tx/${h.tx}?cluster=devnet`; a.target="_blank"; a.rel="noopener noreferrer"; c.append(a)} return c}))}
+$("x402buy").onclick=async()=>{const [merchant,sku]=$("x402product").value.split("|"); $("x402buy").disabled=true; $("x402res").textContent="იხდის და ამოწმებს…";
+  try{const r=await api("/user/x402_check",{merchant,sku}); $("x402res").textContent=r.status!=="settled"?r.note:r.reused?"უკვე ნაყიდია, მეორედ არ გადაიხადა":"გადახდილია "+r.paid; await refresh()}catch(e){$("x402res").textContent="⛔ "+e.message} $("x402buy").disabled=false};
+for(const [k,t] of [["overprice","გაბერილი ფასი"],["payto","უცხო მიმღები"],["splits","თანხის ფარული გაყოფა"]])
+  $("x402attacks").append(btn(t,async()=>{const r=await api("/user/x402_attack",{mode:k}); $("x402res").textContent=`${t}: ${r.blocked?"შეჩერებულია":"გავიდა!"} — ${r.detail}`; await refresh()},"ghost"));
+
+// ---- chat
+async function chat(body){ if(body.message)say(body.message,"me"); else say("შეამოწმე "+body.inspect_order,"me"); const w=el("div","აგენტი მუშაობს…","msg note"); $("chat").append(w); toEnd();
+  try{const r=await api("/user/chat",body); w.remove(); if(r.steps.length)say("ნაბიჯები: "+r.steps.map(x=>x.tool+(x.ok?"":" ✗")).join(" → "),"note"); say(r.reply); if(r.cards&&r.cards.length)renderCards(r.cards); if(r.basket)renderBasket(r.basket)}catch(e){w.remove(); say(e.message,"err")} await refresh()}
+function send(){const m=$("msg").value.trim(); if(m){$("msg").value=""; chat({message:m})}}
+$("send").onclick=send;
+$("msg").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault(); send()}};
+for(const t of ["მაჩვენე ყველაფერი","მაჩვენე ლეპტოპები","კალათაში დაამატე ყავის მარცვალი","მიყიდე ძაღლის საკვები 60 ლარამდე","მიყიდე სარბენი ფეხსაცმელი 200 ლარამდე"]){const b=el("button",t+" →","ghost"); b.onclick=()=>{$("msg").value=t; $("msg").focus()}; $("chips").append(b)}
+$("reset").onclick=async()=>{$("chat").replaceChildren(); open_(""); $("empty").hidden=!!$("pending").children.length;
+  try{await api("/user/chat",{message:"",reset:true})}catch(e){say(e.message,"err")}};   // clears the agent's memory without calling the model
+
+// ---- controls
+$("sign").onclick=async()=>{try{const f={categories:picked("cats"),merchants:picked("shops")}; for(const k of ["x402_budget","task","budget_gel","auto_limit_gel","auto_refund_gel","max_qty","minutes","address"])f[k]=$(k).value; await api("/user/mandate",f); await refresh(); open_("")}catch(e){$("mstate").textContent=e.message}};
+$("rail").onchange=async()=>{try{await api("/user/rail",{rail:$("rail").value})}catch(e){say(e.message,"err")}};
+$("kill").onclick=async()=>{try{await api("/user/kill",{}); await refresh(); say("⛔ აგენტი გათიშულია","note")}catch(e){say(e.message,"err")}};
+$("instrument").onchange=()=>api("/user/instrument",{instrument:$("instrument").value}).catch(e=>say(e.message,"err"));
+for(const b of document.querySelectorAll("[data-fault]"))b.onclick=async()=>{try{await api("/user/fault",{mode:b.dataset.fault}); $("attackres").textContent="შემდეგ გადახდაზე: "+b.textContent}catch(e){$("attackres").textContent=e.message}};
+for(const [k,t] of [["injection","ფარული ინსტრუქცია"],["tamper","ფასის შეცვლა"],["address","მისამართის შეცვლა"],["category","აკრძალული კატეგორია"],["forged_cart","ყალბი კალათა"],["forged_callback","ყალბი callback"],["over_limit","ლიმიტის გადაჭარბება"]])
+  $("attacks").append(btn(t,async()=>{const r=await api("/user/attack",{name:k}); $("attackres").textContent=`${t}: ${r.blocked?"შეჩერებულია":"გავიდა!"} — ${r.detail||""}`; await refresh()},"ghost"));
+$("close").onclick=()=>$("dlg").close();
+setInterval(()=>refresh().catch(()=>{}),2500);
+</script></body></html>
